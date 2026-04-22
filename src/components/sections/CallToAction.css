@@ -1,0 +1,205 @@
+.cta {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0 80px;
+}
+
+/* Background decorations */
+.cta__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cta__bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.cta__bg-circle--1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(230, 57, 70, 0.1);
+  top: -150px;
+  left: -100px;
+}
+
+.cta__bg-circle--2 {
+  width: 400px;
+  height: 400px;
+  background: rgba(244, 162, 40, 0.06);
+  bottom: -100px;
+  right: -100px;
+}
+
+.cta__bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Inner layout */
+.cta__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  background: var(--dark-3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 32px;
+}
+
+/* Cards */
+.cta__card {
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cta__card--atlet {
+  background: linear-gradient(135deg, rgba(230, 57, 70, 0.07) 0%, transparent 60%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cta__card--event {
+  background: linear-gradient(135deg, rgba(244, 162, 40, 0.05) 0%, transparent 60%);
+}
+
+.cta__icon {
+  font-size: 2.5rem;
+}
+
+.cta__card-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.cta__card-desc {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+.cta__benefits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cta__benefits li {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+}
+
+.cta__btn {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+/* Divider */
+.cta__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  position: relative;
+}
+
+.cta__divider span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray);
+  writing-mode: vertical-rl;
+  background: var(--dark-3);
+  padding: 12px 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Strip */
+.cta__strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  background: var(--dark-3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.cta__strip-text {
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+.cta__contacts {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.cta__contact {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--white);
+  transition: color var(--transition);
+}
+
+.cta__contact:hover {
+  color: var(--red);
+}
+
+@media (max-width: 900px) {
+  .cta__inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+
+  .cta__card--atlet {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .cta__divider {
+    padding: 4px;
+  }
+
+  .cta__divider span {
+    writing-mode: horizontal-tb;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cta__card {
+    padding: 32px 24px;
+  }
+
+  .cta__strip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 24px;
+  }
+}

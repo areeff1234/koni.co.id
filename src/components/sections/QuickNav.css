@@ -1,0 +1,107 @@
+.quicknav {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.quicknav__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(230,57,70,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 50%, rgba(244,162,40,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.quicknav__header {
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.quicknav__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.quicknav__card {
+  background: var(--dark-3);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  transition: all var(--transition);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: fade-up 0.5s ease both;
+  animation-delay: calc(var(--i) * 0.04s);
+}
+
+.quicknav__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(230,57,70,0.12), rgba(244,162,40,0.06));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.quicknav__card:hover {
+  border-color: rgba(230,57,70,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(230,57,70,0.15);
+}
+
+.quicknav__card:hover::before { opacity: 1; }
+
+.quicknav__card-icon {
+  font-size: 1.9rem;
+  transition: transform 0.25s ease;
+  position: relative;
+}
+
+.quicknav__card:hover .quicknav__card-icon { transform: scale(1.2); }
+
+.quicknav__card-name {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  position: relative;
+  line-height: 1.2;
+}
+
+.quicknav__card-arrow {
+  font-size: 0.75rem;
+  color: var(--red);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.quicknav__card:hover .quicknav__card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 1024px) {
+  .quicknav__grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .quicknav__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .quicknav__grid { grid-template-columns: repeat(2, 1fr); }
+}

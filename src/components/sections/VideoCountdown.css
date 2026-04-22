@@ -1,0 +1,238 @@
+.vid-countdown { background: var(--dark-2); }
+
+.vid-countdown__grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Video list */
+.video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.video-item {
+  display: flex;
+  gap: 16px;
+  cursor: pointer;
+  background: var(--dark-3);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.video-item:hover {
+  border-color: rgba(230,57,70,0.4);
+  transform: translateX(4px);
+}
+
+.video-item__thumb {
+  position: relative;
+  width: 160px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.video-item__thumb img {
+  height: 100%;
+  min-height: 90px;
+  transition: transform 0.5s ease;
+}
+
+.video-item:hover .video-item__thumb img { transform: scale(1.08); }
+
+.video-item__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(230,57,70,0.85);
+  color: white;
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.25s;
+  border: none;
+  cursor: pointer;
+}
+
+.video-item:hover .video-item__play { opacity: 1; }
+
+.video-item__duration {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: rgba(0,0,0,0.8);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.video-item__info {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.video-item__title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.3px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.video-item__views {
+  font-size: 0.78rem;
+  color: var(--gray);
+}
+
+/* Countdown */
+.countdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.countdown-card {
+  background: var(--dark-3);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius);
+  padding: 20px;
+  border-left: 3px solid var(--accent, var(--red));
+  transition: transform var(--transition);
+}
+
+.countdown-card:hover { transform: translateX(4px); }
+
+.countdown-card__icon {
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.countdown-card__name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+
+.countdown-card__loc {
+  font-size: 0.78rem;
+  color: var(--gray);
+  margin-bottom: 14px;
+}
+
+.countdown-card__timer {
+  display: flex;
+  gap: 8px;
+}
+
+.countdown-card__unit {
+  flex: 1;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 8px 4px;
+}
+
+.countdown-card__number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--accent, var(--red));
+  line-height: 1;
+}
+
+.countdown-card__label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 3px;
+}
+
+/* Modal */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fade-in 0.2s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.video-modal__inner {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+}
+
+.video-modal__inner iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-modal__close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background 0.2s;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.video-modal__close:hover { background: var(--red); }
+
+@media (max-width: 1024px) {
+  .vid-countdown__grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+@media (max-width: 640px) {
+  .video-item { flex-direction: column; }
+  .video-item__thumb { width: 100%; height: 180px; }
+}

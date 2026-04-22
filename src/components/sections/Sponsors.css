@@ -1,0 +1,164 @@
+.sponsors {
+  background: var(--dark-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sponsors__header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.sponsors__header .section-label {
+  justify-content: center;
+}
+
+.sponsors__header .section-label::before {
+  display: none;
+}
+
+.sponsors__desc {
+  font-size: 0.95rem;
+  color: var(--gray);
+  max-width: 480px;
+  margin: 10px auto 0;
+  line-height: 1.7;
+}
+
+/* Tier rows */
+.sponsors__tier {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sponsors__tier:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.sponsors__tier-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  min-width: 90px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sponsors__tier-label--platinum { color: #e0d0ff; }
+.sponsors__tier-label--gold     { color: var(--gold); }
+.sponsors__tier-label--silver   { color: #aac0cc; }
+
+.sponsors__logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex: 1;
+}
+
+/* Badges */
+.sponsor-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.sponsor-badge:hover {
+  transform: translateY(-3px);
+}
+
+.sponsor-badge__text {
+  font-family: var(--font-display);
+  letter-spacing: 2px;
+}
+
+/* Platinum */
+.sponsor-badge--platinum {
+  padding: 22px 36px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(224, 208, 255, 0.2);
+}
+
+.sponsor-badge--platinum:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(224, 208, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(224, 208, 255, 0.1);
+}
+
+.sponsor-badge--platinum .sponsor-badge__text {
+  font-size: 1.3rem;
+  color: #e0d0ff;
+}
+
+/* Gold */
+.sponsor-badge--gold {
+  padding: 18px 28px;
+  background: rgba(244, 162, 40, 0.06);
+  border: 1px solid rgba(244, 162, 40, 0.2);
+}
+
+.sponsor-badge--gold:hover {
+  background: rgba(244, 162, 40, 0.12);
+  border-color: rgba(244, 162, 40, 0.4);
+  box-shadow: 0 8px 24px rgba(244, 162, 40, 0.1);
+}
+
+.sponsor-badge--gold .sponsor-badge__text {
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+
+/* Silver */
+.sponsor-badge--silver {
+  padding: 14px 22px;
+  background: rgba(170, 192, 204, 0.05);
+  border: 1px solid rgba(170, 192, 204, 0.15);
+}
+
+.sponsor-badge--silver:hover {
+  background: rgba(170, 192, 204, 0.1);
+  border-color: rgba(170, 192, 204, 0.3);
+}
+
+.sponsor-badge--silver .sponsor-badge__text {
+  font-size: 0.9rem;
+  color: #aac0cc;
+}
+
+/* Bottom CTA */
+.sponsors__cta {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.sponsors__cta p {
+  font-size: 0.95rem;
+  color: var(--gray);
+}
+
+@media (max-width: 768px) {
+  .sponsors__tier {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .sponsors__logos {
+    width: 100%;
+  }
+}

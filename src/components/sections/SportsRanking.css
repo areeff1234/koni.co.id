@@ -1,0 +1,136 @@
+.ranking { background: var(--dark-2); }
+
+.ranking__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ranking__table {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ranking__thead {
+  display: grid;
+  grid-template-columns: 60px 1fr 180px 130px 80px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 14px 24px;
+  gap: 16px;
+}
+
+.ranking__thead span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.ranking__row {
+  display: grid;
+  grid-template-columns: 60px 1fr 180px 130px 80px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background var(--transition);
+  cursor: pointer;
+}
+
+.ranking__row:last-child { border-bottom: none; }
+
+.ranking__row:hover { background: rgba(255,255,255,0.03); }
+
+.ranking__row--top {
+  background: linear-gradient(90deg, rgba(230, 57, 70, 0.08) 0%, transparent 100%);
+}
+
+.ranking__rank {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--gray);
+}
+
+.ranking__sport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ranking__sport-icon { font-size: 1.4rem; }
+
+.ranking__sport-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.5px;
+}
+
+/* Medals bar */
+.ranking__medals {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ranking__medals-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.ranking__medals-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--bar-w, 0%);
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.ranking__medals span {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--white);
+  min-width: 32px;
+  text-align: right;
+}
+
+.ranking__athletes {
+  font-size: 0.9rem;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.ranking__trend {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ranking__trend--up { color: #4ade80; }
+.ranking__trend--down { color: var(--red); }
+.ranking__trend--stable { color: var(--gray); }
+
+@media (max-width: 768px) {
+  .ranking__thead { display: none; }
+  .ranking__row {
+    grid-template-columns: 40px 1fr auto auto;
+    grid-template-rows: auto auto;
+    padding: 14px 16px;
+  }
+  .ranking__medals { display: none; }
+}

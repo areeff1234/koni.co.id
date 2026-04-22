@@ -1,0 +1,207 @@
+.sports-page { background: var(--dark); padding: 80px 0; }
+
+/* Header */
+.sports-page__header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 28px; flex-wrap: wrap; gap: 16px;
+}
+
+/* Summary */
+.sports-summary {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 28px;
+}
+
+.sports-summary__card {
+  background: var(--dark-3); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius); padding: 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-align: center; border-top: 2px solid var(--acc, var(--red));
+  transition: transform var(--transition);
+}
+
+.sports-summary__card:hover { transform: translateY(-3px); }
+
+.sports-summary__icon { font-size: 1.5rem; }
+.sports-summary__val {
+  font-family: var(--font-display); font-size: 2rem;
+  color: var(--acc, var(--red)); line-height: 1;
+}
+
+.sports-summary__lbl {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--gray);
+}
+
+/* Tabs */
+.sports-page__tabs {
+  display: flex; gap: 4px; margin-bottom: 28px;
+  background: var(--dark-3); border-radius: 12px; padding: 6px;
+  border: 1px solid rgba(255,255,255,0.07); width: fit-content;
+}
+
+.sports-page__tab {
+  font-family: var(--font-body); font-size: 0.88rem; font-weight: 600;
+  padding: 9px 22px; border-radius: 8px; border: none;
+  background: transparent; color: var(--gray); cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+}
+
+.sports-page__tab:hover { color: var(--white); }
+
+.sports-page__tab.active {
+  background: var(--red); color: var(--white);
+  box-shadow: 0 4px 14px rgba(230,57,70,0.3);
+}
+
+/* List controls */
+.sports-list { display: flex; flex-direction: column; gap: 16px; }
+
+.sports-list__controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+.sports-search {
+  flex: 1; min-width: 240px;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--dark-3); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 10px 14px; transition: border-color 0.2s;
+}
+
+.sports-search:focus-within { border-color: rgba(230,57,70,0.5); }
+
+.sports-search input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--white); font-family: var(--font-body); font-size: 0.9rem;
+}
+
+.sports-search input::placeholder { color: var(--gray); }
+.sports-search button { background: none; border: none; color: var(--gray); cursor: pointer; font-size: 0.85rem; transition: color 0.2s; }
+.sports-search button:hover { color: var(--red); }
+
+.sports-select {
+  background: var(--dark-3); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; color: var(--white); font-family: var(--font-body);
+  font-size: 0.88rem; padding: 10px 14px; cursor: pointer; transition: border-color 0.2s;
+}
+
+.sports-select:focus { outline: none; border-color: rgba(230,57,70,0.5); }
+
+.sports-results-info { font-size: 0.82rem; color: var(--gray); }
+.sports-results-info b { color: var(--white); }
+
+/* Grid */
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Not found */
+.sports-not-found {
+  text-align: center; padding: 64px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+
+.sports-not-found span { font-size: 3rem; }
+.sports-not-found p   { color: var(--gray); font-size: 0.95rem; }
+
+/* ── RANKING TABLE ─────────────────────────────────────────────────────── */
+.sports-ranking__table {
+  background: var(--dark-3); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+
+.sports-ranking__thead {
+  display: grid;
+  grid-template-columns: 60px 1fr 100px 110px 100px 160px 100px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+  padding: 14px 20px; gap: 12px;
+}
+
+.sports-ranking__thead span {
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gray);
+}
+
+.sports-ranking__row {
+  display: grid;
+  grid-template-columns: 60px 1fr 100px 110px 100px 160px 100px;
+  align-items: center; gap: 12px; padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  cursor: pointer; transition: background var(--transition);
+}
+
+.sports-ranking__row:last-child { border-bottom: none; }
+
+.sports-ranking__row:hover { background: rgba(255,255,255,0.03); }
+
+.sports-ranking__row--top {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cabor-color, var(--red)) 8%, transparent) 0%, transparent 60%);
+}
+
+.sr__rank {
+  font-family: var(--font-display); font-size: 1.2rem;
+  color: var(--gray); text-align: center;
+}
+
+.sr__sport { display: flex; align-items: center; gap: 12px; }
+
+.sr__sport-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: color-mix(in srgb, var(--cabor-color, var(--red)) 15%, transparent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--cabor-color, var(--red)) 30%, transparent);
+}
+
+.sr__sport-name {
+  display: block; font-family: var(--font-heading); font-size: 1rem;
+  font-weight: 700; color: var(--white);
+}
+
+.sr__sport-fed { font-size: 0.7rem; color: var(--gray); display: block; }
+
+.sr__medal {
+  font-size: 0.85rem; font-weight: 700; color: var(--white);
+}
+
+.sr__total { display: flex; align-items: center; gap: 10px; }
+
+.sr__total-bar {
+  flex: 1; height: 4px; background: rgba(255,255,255,0.08);
+  border-radius: 2px; overflow: hidden; min-width: 60px;
+}
+
+.sr__total-fill {
+  height: 100%; border-radius: 2px; transition: width 0.8s ease;
+}
+
+.sr__total-val {
+  font-family: var(--font-heading); font-size: 1rem;
+  font-weight: 700; color: var(--white); min-width: 28px; text-align: right;
+}
+
+.sr__athletes { font-size: 0.82rem; color: var(--gray); }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .sports-grid { grid-template-columns: repeat(2, 1fr); }
+  .sports-ranking__thead,
+  .sports-ranking__row {
+    grid-template-columns: 50px 1fr 90px 100px 90px;
+  }
+  .sr__total, .sr__athletes { display: none; }
+}
+
+@media (max-width: 768px) {
+  .sports-summary { grid-template-columns: repeat(2,1fr); }
+  .sports-grid    { grid-template-columns: 1fr; }
+  .sports-page__tabs { width: 100%; }
+  .sports-page__tab  { flex: 1; text-align: center; }
+  .sports-ranking__thead,
+  .sports-ranking__row { grid-template-columns: 46px 1fr 80px; }
+  .sr__medal--asian, .sr__medal--sea { display: none; }
+}
+
+@media (max-width: 480px) {
+  .sports-summary { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,154 @@
+.athletes {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.athletes__bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 20vw, 18rem);
+  color: rgba(255,255,255,0.02);
+  letter-spacing: 20px;
+  pointer-events: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.athletes__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.athletes__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.athlete-card {
+  background: var(--dark-3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: transform var(--transition), border-color var(--transition);
+  animation: fade-up 0.6s ease both;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.athlete-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(230, 57, 70, 0.4);
+}
+
+.athlete-card__img-wrap {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.athlete-card__img-wrap img {
+  height: 100%;
+  transition: transform 0.6s ease;
+}
+
+.athlete-card:hover .athlete-card__img-wrap img { transform: scale(1.06); }
+
+.athlete-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,15,0.9) 0%, transparent 60%);
+}
+
+.athlete-card__flag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 1.5rem;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+}
+
+.athlete-card__body {
+  padding: 20px;
+}
+
+.athlete-card__sport {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.athlete-card__name {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.athlete-card__badges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.athlete-card__badge {
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.athlete-card__badge--rank {
+  background: rgba(244, 162, 40, 0.12);
+  color: var(--gold);
+  border: 1px solid rgba(244, 162, 40, 0.25);
+}
+
+.athlete-card__badge--medal {
+  background: rgba(230, 57, 70, 0.12);
+  color: #ff8c95;
+  border: 1px solid rgba(230, 57, 70, 0.25);
+}
+
+.athlete-card__link {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--red);
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.athlete-card__link:hover { color: #ff6b78; }
+
+@media (max-width: 1024px) {
+  .athletes__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .athletes__grid { grid-template-columns: 1fr; }
+}

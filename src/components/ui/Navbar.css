@@ -1,0 +1,222 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+}
+
+.navbar--scrolled {
+  padding: 12px 0;
+  background: rgba(10, 10, 15, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.navbar__logo-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  box-shadow: 0 0 20px rgba(230, 57, 70, 0.5);
+  flex-shrink: 0;
+}
+
+.navbar__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.navbar__logo-main {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 3px;
+  color: var(--white);
+}
+
+.navbar__logo-sub {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--gray);
+  text-transform: uppercase;
+  max-width: 180px;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.navbar__links li a {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.7);
+  transition: color 0.2s;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.navbar__links li a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.25s ease;
+}
+
+.navbar__links li a:hover {
+  color: var(--white);
+}
+
+.navbar__links li a:hover::after {
+  width: 100%;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar__cta {
+  font-size: 0.9rem;
+  padding: 9px 20px;
+}
+
+/* Hamburger */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+  transform-origin: center;
+}
+
+.navbar__hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar__hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.navbar__hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Login button ── */
+.navbar__login-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white); font-family: var(--font-body); font-size: 0.88rem; font-weight: 600;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+}
+.navbar__login-btn:hover { background: rgba(230,57,70,0.12); border-color: rgba(230,57,70,0.4); color: var(--red); }
+
+/* ── User avatar ── */
+.navbar__user { position: relative; }
+
+.navbar__user-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 40px; padding: 5px 12px 5px 5px;
+  cursor: pointer; transition: all 0.2s;
+  font-family: var(--font-body);
+}
+.navbar__user-btn:hover { border-color: rgba(230,57,70,0.4); background: rgba(230,57,70,0.08); }
+
+.navbar__user-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  object-fit: cover; border: 2px solid rgba(230,57,70,0.5);
+}
+.navbar__user-name { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+.navbar__user-chevron { font-size: 0.6rem; color: var(--gray); }
+
+/* ── User dropdown ── */
+.navbar__user-menu {
+  position: absolute; top: calc(100% + 10px); right: 0;
+  width: 260px; background: var(--dark-3);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6); z-index: 100;
+  overflow: hidden; animation: panel-drop 0.2s ease;
+}
+
+.navbar__user-menu-header {
+  display: flex; align-items: center; gap: 12px; padding: 16px 18px;
+}
+.navbar__user-menu-header img {
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+  border: 2px solid rgba(230,57,70,0.4); flex-shrink: 0;
+}
+.navbar__user-menu-name { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+.navbar__user-menu-email { font-size: 0.72rem; color: var(--gray); margin-bottom: 6px; }
+.navbar__user-role-badge {
+  font-size: 9px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 4px;
+}
+
+.navbar__user-menu-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 4px 0; }
+
+.navbar__user-menu-item {
+  display: block; width: 100%; padding: 11px 18px;
+  font-size: 0.85rem; font-weight: 500; color: var(--gray);
+  background: none; border: none; text-align: left;
+  cursor: pointer; font-family: var(--font-body);
+  text-decoration: none; transition: all 0.15s;
+}
+.navbar__user-menu-item:hover { background: rgba(255,255,255,0.05); color: var(--white); }
+.navbar__user-menu-logout { color: var(--red) !important; }
+.navbar__user-menu-logout:hover { background: rgba(230,57,70,0.1) !important; }
+
+@keyframes panel-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .navbar__hamburger { display: flex; }
+  .navbar__links {
+    position: fixed; top: 70px; left: 0; right: 0;
+    background: rgba(10, 10, 15, 0.98); backdrop-filter: blur(20px);
+    flex-direction: column; gap: 0; padding: 16px 0;
+    transform: translateY(-120%); opacity: 0; pointer-events: none;
+    transition: all 0.35s ease; border-bottom: 1px solid rgba(230,57,70,0.2);
+  }
+  .navbar__links--open { transform: translateY(0); opacity: 1; pointer-events: all; }
+  .navbar__links li a { display: block; padding: 14px 32px; font-size: 1.3rem; }
+  .navbar__cta { display: none; }
+  .navbar__user-name, .navbar__user-chevron { display: none; }
+}

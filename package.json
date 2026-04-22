@@ -1,0 +1,24 @@
+{
+  "name": "koni-web",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Portal resmi KONI – Komite Olahraga Nasional Indonesia",
+  "scripts": {
+    "dev":        "vite",
+    "dev:server": "cd server && npm run dev",
+    "dev:all":    "concurrently \"npm run dev\" \"npm run dev:server\"",
+    "build":      "vite build",
+    "preview":    "vite preview",
+    "install:all":"npm install && cd server && npm install"
+  },
+  "dependencies": {
+    "react":     "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently":         "^9.0.1",
+    "vite":                 "^5.4.1"
+  }
+}

@@ -1,0 +1,211 @@
+.sport-card {
+  background: var(--dark-3);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.sport-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cabor-color, var(--red));
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 0 1px var(--cabor-color, var(--red));
+}
+
+/* Rank */
+.sport-card__rank {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  font-size: 1.2rem;
+  background: rgba(10,10,15,0.7);
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  padding: 4px 8px;
+  line-height: 1;
+}
+
+/* Cover */
+.sport-card__cover {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sport-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.sport-card:hover .sport-card__cover img { transform: scale(1.07); }
+
+.sport-card__cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, transparent 60%);
+}
+
+.sport-card__cover-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(10,10,15,1) 100%);
+}
+
+/* Icon badge */
+.sport-card__icon-badge {
+  position: absolute;
+  top: 120px;
+  right: 16px;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--cabor-color, var(--red));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4), 0 0 20px var(--cabor-color, var(--red));
+  border: 2px solid rgba(255,255,255,0.15);
+}
+
+/* Body */
+.sport-card__body {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.sport-card__federation {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cabor-color, var(--gold));
+  opacity: 0.85;
+}
+
+.sport-card__name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  line-height: 1;
+}
+
+/* Stats */
+.sport-card__stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.sport-card__stat {
+  flex: 1;
+  text-align: center;
+}
+
+.sport-card__stat-val {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+
+.sport-card__stat-lbl {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 3px;
+}
+
+.sport-card__stat-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+/* Mini chart */
+.sport-card__minichart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 44px;
+  margin-top: 2px;
+}
+
+.sport-card__minibar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+}
+
+.sport-card__minibar-track {
+  flex: 1;
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.sport-card__minibar-fill {
+  width: 100%;
+  background: linear-gradient(to top, var(--cabor-color, var(--red)), var(--cabor-color-sec, var(--gold)));
+  border-radius: 3px;
+  transition: height 0.7s ease;
+}
+
+.sport-card__minibar-label {
+  font-size: 8px;
+  color: var(--gray);
+  text-align: center;
+}
+
+/* Footer */
+.sport-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin-top: auto;
+}
+
+.sport-card__disciplines {
+  font-size: 0.75rem;
+  color: var(--gray);
+}
+
+.sport-card__cta {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cabor-color, var(--red));
+  transition: opacity 0.2s;
+}
+
+.sport-card:hover .sport-card__cta { opacity: 0.75; }
